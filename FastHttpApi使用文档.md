@@ -1,1 +1,10 @@
+在使用FastHttpApi之前必须了解它具备那些功能，它除了提供webapi服务的编写外还提供了静态资源的支持，简单来说FastHttpApi除了能实现基于HTTP的服务交互外还能实现应用网站；虽然不提供视MVC那样的视图处理功能，但可以通过现有比较成熟悉前后端分离技术来实现应用网站的编写。以下是简单地描述一下FastHttpApi的功能：
+1. 支持以函数的方式来制定HTTP请求逻辑
+2. 支持Filter功能，以便更好地控制请求方法的处理
+3. 支持自定义Http Body解释器，方便制定基于json,xml,protobuf,msgpack等数据格式的传输
+4. 支持QueryString参数和Cookies
+5. 支持外置或内嵌到DLL的静态资源输出（默认对html,js,css资源进行GZIP处理）
+6. 支持SSL
 
+通过以上功能完全可以用来构建高效全安的应用网站。以下通过一些例子详细讲述如何使用FastHttpApi。
+## 定义HTTP请求的方法
