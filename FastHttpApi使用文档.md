@@ -213,4 +213,4 @@ FastHttpApi启动Http服务非常简单，并不需要做太多的配置即可�
             Console.Read();
         }
 ```
-如果希望修改一些基础配置信息，如服务IP和端等可以通过HttpApiServer.ServerConfig来修改；如果不想通过代码配置也可以通过[HttpConfig.json](https://github.com/IKende/FastHttpApi/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)来配置相应信息.
+如果希望修改一些基础配置信息，如服务IP和端等可以通过HttpApiServer.ServerConfig来修改；也可以通过[HttpConfig.json](https://github.com/IKende/FastHttpApi/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)来配置相应信息.
