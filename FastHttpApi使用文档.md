@@ -164,3 +164,26 @@ FastHttpApi和asp.net mvc处理的方式差不多，通过HttpResponse进行Cook
 组件处理的网页资源需要存放在当前项目的views目录下，views目录可以说是网页资源的根目录。网页资源有两种打包方式，一种是编译复制到发布目录下，而另一种则是嵌入到编译资源中；建议选择嵌入资源的发布方式，这样最终发布的时候就只需要复制一个DLL即可，不过这种方式发布需要修改网页资源都需要重新发布。对于编译复制发布的好处是可以直接修改，组件会检则修改情况重新刷新资源缓存。
 ![](https://i.imgur.com/1qKjzfa.png)
 组件处理网页资源有两种方式，对于image的资源组件是在头上标识为客户端缓存，在没过期的情况客户端不会二次请求图片资源。那对于HTML,CSS,JS这些文件组件会加个缓存标签，当文件发生变化会重新响应给客户端，否则响应304给客户端。
+### 开发阶段调试简化
+由于网页资源需要编译才会被重新复制或嵌入的到程序中，这样每修改一次都要编译查看结果那是很麻烦的事情，也浪费大量工作时间。所以在启动服务的时候执行一下HttpApiServer.Debug方法，通过这个方法可以把网页资源目录指向项目中网页资源的目录，这样修改网页也不需要重新编译即可查看。
+HttpApiServer.Debug只有在Debug模式下才能生效。
+### (提示FastHttpApi的url不区分大小写)
+## 运行服务
+FastHttpApi启动Http服务非常简单，并不需要做太多的配置即可运行
+```
+        private static HttpApiServer mApiServer;
+        static void Main(string[] args)
+        {
+            mApiServer = new HttpApiServer();
+            mApiServer.ServerConfig.BodySerializer = new JsonBodySerializer();
+            mApiServer.Register(typeof(Program).Assembly);
+            //config.SSL = true;
+            //mApiServer.ServerConfig.CertificateFile = @"c:\ssltest.pfx";
+            //mApiServer.ServerConfig.CertificatePassword = "123456";
+            mApiServer.Debug();
+            mApiServer.Open();
+            Console.Write(mApiServer.BaseServer);
+            Console.Read();
+        }
+```
+如果希望修改一些基础配置信息，如服务IP和端等可以通过HttpApiServer.ServerConfig来修改；如果不想通过代码配置也可以通过[HttpConfig.json](https://github.com/IKende/FastHttpApi/wiki/%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E)来配置相应信息.
