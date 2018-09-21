@@ -63,7 +63,13 @@
         }
     }
 ```
-相对于asp.net webapi来说，组件中会把所有控制器Public方法注册为URL，方法是不区分GET或POST，如果有需要可以通过HttpRequest中获取;参数根据自己需要来定义，参数有两种来源，一种是通过QueryString获取而另一种则通过HttpBody获取；对于HttpResponse和HttpRequest则看情况需要，如果有需要直接在方法中定义相关类型参数即可获取。当控制器编写完成后，需要给类写上[Controller]标签告诉组件这是一个api控制器接收HTTP请求。
-### void或返回值为null的处理
-对于HTTP来说，一个请求就必须要应答，因为这是HTTP协议规范；但在组件中定义了void或返回值为null的情况下都不对方法的处理作为响应处理。由于有些情况用户是希望把HttpRequest异步进行某些处理，处理完成后再作出响应，为了应对这种特别的情况，组件默认情况是不处理void或返回值为null的方法进行HTTP响应。对于这种情况用户需要手动调用HttpResponse.Result()方法显式来告诉组件来进行HTTP响应。
-
+相对于asp.net webapi来说，组件中会把所有控制器Public方法注册为URL，方法是不区分GET或POST，如果有需要可以通过HttpRequest中获取;参数根据自己需要来定义，参数有两种来源一种是通过QueryString获取而另一种则通过HttpBody获取；对于HttpResponse和HttpRequest则看情况需要，如果有需要直接在方法中定义相关类型参数即可获取。当控制器编写完成后，需要给类写上[Controller]标签告诉组件这是一个api控制器接收HTTP请求。
+### 针对void或返回值为null的响应处理
+对于HTTP来说，一个请求就必须要应答，因为这是HTTP协议规范；但在组件中定义了void或返回值为null的情况下都不会进行响应。由于有些情况用户是希望把HttpRequest异步进行某些处理，处理完成后再作出响应，为了应对这种特别的情况，组件默认情况是不处理void或返回值为null的方法进行HTTP响应；对于这种情况用户需要手动调用HttpResponse.Result()方法显式来告诉组件来进行HTTP响应。
+```
+       public void getCookie(string name, HttpRequest request, HttpResponse response)
+        {
+            string value = request.Cookies[name];
+            response.Result(value);
+        }
+```
