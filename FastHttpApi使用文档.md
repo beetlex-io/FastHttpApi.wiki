@@ -167,7 +167,34 @@ FastHttpApi和asp.net mvc处理的方式差不多，通过HttpResponse进行Cook
 ### 开发阶段调试简化
 由于网页资源需要编译才会被重新复制或嵌入的到程序中，这样每修改一次都要编译查看结果那是很麻烦的事情，也浪费大量工作时间。所以在启动服务的时候执行一下HttpApiServer.Debug方法，通过这个方法可以把网页资源目录指向项目中网页资源的目录，这样修改网页也不需要重新编译即可查看。
 HttpApiServer.Debug只有在Debug模式下才能生效。
-### (提示FastHttpApi的url不区分大小写)
+**(提示FastHttpApi的url不区分大小写)**
+### 以下是NorthWind数据订单查询的页面代码
+```
+<script>
+    $(document).ready(function () {
+        $.get("/GetEmployeesName", function (items) {
+            items.forEach(function (v, i) {
+                $('#lstEmployees').append(' <option value="' + v.ID + '">' + v.Name + '</option>')
+            });
+        });
+        $.get("/GetCustomersName", function (items) {
+            items.forEach(function (v, i) {
+                $('#lstCustomers').append(' <option value="' + v.ID + '">' + v.Name + '</option>')
+            });
+        });
+        search();
+    });
+    function search() {
+        $.get('/listorders?employeeid=' + $('#lstEmployees').val() + "&customerid=" + $('#lstCustomers').val(), function (items) {
+            $("#lstbody").empty();
+            items.forEach(function (v, i) {
+                $("#lstbody").append('<tr><td>' + i + '</td><td>' + v.OrderID + '</td><td>' + v.ShipName + '</td><td>' + v.ShipAddress + '</td><td>' + v.ShipCity + '</td><td>' + v.OrderDate + '</td></tr>')
+            });
+        });
+    }
+</script>
+```
+![](https://i.imgur.com/0RopBw4.png)
 ## 运行服务
 FastHttpApi启动Http服务非常简单，并不需要做太多的配置即可运行
 ```
