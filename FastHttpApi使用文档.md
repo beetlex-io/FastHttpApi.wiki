@@ -73,3 +73,26 @@
             response.Result(value);
         }
 ```
+## filter的应用
+相信写过asp.net mvc的朋友对filter并不陌生，它的主要工作就是对请求方法进行拦截控制。FastHttpApi支持使用都定义任意功能的Filter,用来记录日志、控制权限等等。编写好的控制器可以标记在Controller上，生效于所有相关主求方法；也可以针对个别方法标记上。组件除了提供Filter外还提供了SkipFilter，它的主要作用是移走某些不需要的Filter拦截器。
+```
+    public class GlobalFilter : FilterAttribute
+    {
+        public override void Execute(ActionContext context)
+        {
+            Console.WriteLine(DateTime.Now + " globalFilter execting...");
+            context.Execute();
+            Console.WriteLine(DateTime.Now + " globalFilter executed");
+        }
+    }
+```
+以上是标记一个全局的Filter,用于记录方法执行前和执行后的时候，context.Execute()是告诉组件往下执行；如果判断权限，则在这里可以依据HttpRequest的信息情况来决定是否执行context.Execute(),这样就起到了权限控制的作用。当希望某个方法不经过这个Filter的情况下可以这样做：
+```
+        //  /hello?name=
+        [SkipFilter(typeof(GlobalFilter))]
+        [CustomFilter]
+        public string Hello(string name)
+        {
+            return DateTime.Now + " hello " + name;
+        }
+```
