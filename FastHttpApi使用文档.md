@@ -96,3 +96,67 @@
             return DateTime.Now + " hello " + name;
         }
 ```
+## HTTP消息体解释器
+组件通过IBodySerializer接口来规范HTTP消息体的解释和一些错误状态返回的数据
+```
+   public interface IBodySerializer
+    {
+
+        int Serialize(PipeStream stream, object data);
+
+        bool TryDeserialize(PipeStream stream, int length, Type type, out object data);
+
+        object GetNotFoundData(HttpResponse response);
+
+        object GetInnerError(Exception e, HttpResponse response, bool outputStackTrace);
+
+        object GetNotSupport(HttpResponse response);
+
+        string ContentType { get; set; }
+    }
+```
+接口提供的功能比较少，主要包括消息的序列化、反序列化和一些HTTP状态的处理，随便着功能的完善后期这接口可能会添加更多的方法。以下是针对Json实现的一个解释器，毕竟在WEB通讯中json是最常用的（如果是网内服务交互为了提高效率可以实现protobuf，msgpack等二进制序列化）。
+```
+        public virtual int Serialize(PipeStream stream, object data)
+        {
+            int length = stream.CacheLength;
+            string value = Newtonsoft.Json.JsonConvert.SerializeObject(data);
+            stream.Write(value);
+            return stream.CacheLength - length;
+        }
+
+        public virtual bool TryDeserialize(PipeStream stream, int length, Type type, out object data)
+        {
+            data = null;
+            if (stream.Length >= length)
+            {
+                string value = stream.ReadString(length);
+                if (type != null)
+                {
+                    data = Newtonsoft.Json.JsonConvert.DeserializeObject(value,type);
+                }
+                else
+                {
+                    data = Newtonsoft.Json.JsonConvert.DeserializeObject(value);
+                }
+                return true;
+            }
+            return false;
+        }
+```
+可能通过以下方式'mApiServer.ServerConfig.BodySerializer = new JsonBodySerializer();'来设置相应HTTP服务的消息转换器。
+## Cookies处理
+FastHttpApi和asp.net mvc处理的方式差不多，通过HttpResponse进行Cookie的写入，由HttpRequest来获取Cookie值。
+```
+        public bool setCookie(string name, string value, HttpResponse response)
+        {
+            response.SetCookie(name, value);
+            return true;
+        }
+
+        public void getCookie(string name, HttpRequest request, HttpResponse response)
+        {
+            string value = request.Cookies[name];
+            response.Result(value);
+        }
+```
