@@ -90,3 +90,6 @@ FastHttpApi对接口响应有默认的Json格式返回，`Code`为HTTP返回的�
 FastHttpApi内部集成了一个API查询面页，通过这个页面可以查询当前服务下所有可访问的接口，并描述接口在ajax和websocket下的访问调用方式和相关数据格式。访问路径`/_info/api.html`
 
 ![](https://i.imgur.com/dfVS1as.png)
+## 总结
+如果你想开发一个接口服务相同时支持ajax和websocket访问的话，那FastHttpApi会是不错的选择，因为它能提供方便，高效和安全的应用服务接口编写基础服务功能。
+本文例子的项目代码：[/samples/HttpApiServer.HttpAndWebsocketApi](https://github.com/IKende/FastHttpApi/tree/master/samples/HttpApiServer.HttpAndWebsocketApi)
