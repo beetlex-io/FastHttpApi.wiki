@@ -63,12 +63,26 @@ FastHttpApi对接口响应有默认的Json格式返回，`Code`为HTTP返回的�
 对于FastHttpApi制定方法参数的在http主要有两种来源途径，一种是通过Querystring提供，而另一种则通过Post一个json内容来提供；对于组件来说只要没有添加`[BodyParameter]`标签的参数都由QueryString来提供（实际使用中有特别的需要则可以实现自己Parameter的属性标签来扩展）。这样一个订单查询的功能就开发完成了
 ![](https://i.imgur.com/EwxeMGa.png)
 ## WebSocket请求
-### 连接创建
 由于服务端口和网站的端口是一致，所以构建websocket连接的时候并不要显式地指定地址，直接拿浏览当前的`Host`地址即可。
 ```
   websocket = new WebSocket("ws://" + window.location.host);
-        websocket.onopen = function (evt) { onOpen(evt) };
-        websocket.onclose = function (evt) { onClose(evt) };
-        websocket.onmessage = function (evt) { onMessage(evt) };
-        websocket.onerror = function (evt) { onError(evt) };
+  websocket.onopen = function (evt) { onOpen(evt) };
+  websocket.onclose = function (evt) { onClose(evt) };
+  websocket.onmessage = function (evt) { onMessage(evt) };
+  websocket.onerror = function (evt) { onError(evt) };
 ```
+连接创建后就可以对服务进行请求，由于websocket默认发送的`Text`内容，为了能够方便调用需要制定一些数据格式规划，在这里我们首选也是Json.
+```
+    function WebSocketSearch() {
+        var searchInfo = {
+            url: '/listorders', params: { employeeid: $('#lstEmployees').val(), customerid: $('#lstCustomers').val() }
+        };
+        websocket.send(JSON.stringify(searchInfo));
+    }
+    function onMessage(evt) {
+        var msg = JSON.parse(evt.data);
+        var message;
+        bindOrders(msg.Data);
+    }
+```
+请求的数据内容主要包括`url`和`params`,`url`是描述具体请求的Http地址；`params`则是描述对应参数名的参数。通过和ajax的查询代码来对比，两者没有多大的区别，前者是基于url请求而后者则通过描述一个json来处理。
