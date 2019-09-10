@@ -15,7 +15,7 @@
 14. [静态资源处理](https://github.com/IKende/FastHttpApi/wiki/%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90%E5%A4%84%E7%90%86)
 15. [使用SpanJson输出](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8SpanJson%E8%BE%93%E5%87%BA)
 16. [自定义控制器访问路径](https://github.com/IKende/FastHttpApi/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%A7%E5%88%B6%E5%99%A8%E8%AE%BF%E9%97%AE%E8%B7%AF%E5%BE%84)
-17. 控制器缓存
+17. [制订控制器缓存](https://github.com/IKende/FastHttpApi/wiki/%E5%88%B6%E8%AE%A2%E6%8E%A7%E5%88%B6%E5%99%A8%E7%BC%93%E5%AD%98)
 18. 控制器线程队列设置
 19. 嵌入WPF/WinForm
 20. 管理工具集成
