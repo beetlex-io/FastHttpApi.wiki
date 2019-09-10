@@ -8,7 +8,7 @@
 7. [Cookie和Header处理](https://github.com/IKende/FastHttpApi/wiki/Cookie%E5%92%8CHeader%E5%A4%84%E7%90%86)
 8. [请求参数验证](https://github.com/IKende/FastHttpApi/wiki/%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0%E9%AA%8C%E8%AF%81)
 9. [过虑器应用](https://github.com/IKende/FastHttpApi/wiki/%E8%BF%87%E8%99%91%E5%99%A8%E5%BA%94%E7%94%A8)
-10. 统一异常处理
+10. [统一异常处理](https://github.com/IKende/FastHttpApi/wiki/%E7%BB%9F%E4%B8%80%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86)
 11. 跨域处理
 12. JWT验证集成
 13. WebSocket服务
