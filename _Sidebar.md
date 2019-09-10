@@ -1,7 +1,7 @@
 ## 目录
 1. [使用入门](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8%E5%85%A5%E9%97%A8)
 2. [基础配置](https://github.com/IKende/FastHttpApi/wiki/%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AE)
-3. 控制器定义
+3. [控制器定义](https://github.com/IKende/FastHttpApi/wiki/%E6%8E%A7%E5%88%B6%E5%99%A8%E5%AE%9A%E4%B9%89)
 4. 请求方式
 5. 数据绑定
 6. 自定义输出
