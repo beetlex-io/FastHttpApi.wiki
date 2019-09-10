@@ -105,4 +105,4 @@
 
 https://github.com/IKende/FastHttpApi/tree/master/PerformanceTest/Beetlex_VS_AspCore_webapi
 
-![](http://img3.tomap.me/images/03/1559806842461_image.png)
+![](https://i.imgur.com/NyC2e5Q.jpg)
