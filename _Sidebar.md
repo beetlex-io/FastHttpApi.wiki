@@ -20,5 +20,5 @@
 19. [嵌入WPF/WinForm](https://github.com/IKende/FastHttpApi/wiki/%E5%B5%8C%E5%85%A5WPF-WinForm)
 20. [管理工具集成](https://github.com/IKende/FastHttpApi/wiki/%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7%E9%9B%86%E6%88%90)
 21. [Javascript插件](https://github.com/IKende/FastHttpApi/wiki/JavaScript%E6%8F%92%E4%BB%B6)
-22. 使用Autofac注入
+22. [使用Autofac注入](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8Autofac%E6%B3%A8%E5%85%A5)
 23. 使用Hosting和DI注入
