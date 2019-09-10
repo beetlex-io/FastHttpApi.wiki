@@ -25,7 +25,7 @@
 以上是一个`Hello World`的服务，默认就支持`HTTP`和`Websocket`
 ## javascript调用
 如果使用`javascript`的`websocket`调上以上服务需要遵循相关`json`数据格式的规则。具本格式如下:
-```
+``` json
 {
      url:'/Hello'
      params:{{"name":"henry"}}
@@ -41,7 +41,7 @@
 
 ## 自定义数据接收
 组件的服务要求指定的请求格式和对应的响应格式，这样对于一些使用者来说有些限制，如果不希望组件提供的格式而是自己制定数据方式的话可以绑定`WebSocket`数据接收事件，当事件绑定后组件会把接收的数据直接路由给事件来处理，不会再按原有的方式来解析处理。绑定事件如下:
-```
+``` csharp
   mApiServer.WebSocketReceive = (o, e) =>
   {
         Console.WriteLine(e.Frame.Body);
@@ -52,7 +52,7 @@
 不过这里的处理方式还是以文本为主，只是文本的格式解释和输出格式更多的进行控制。
 ## 处理非文本数据
 默认情况都以文本的方式来处理数据，实际上`Websocket`是支持二进制流的;如果希望在组件的基础上自己处理二进制流数据需要制定一个数据解析器，解析器的接口规范如下：
-```
+``` csharp
     public interface IDataFrameSerializer
     {
         object FrameDeserialize(DataFrame data, PipeStream stream);//反序列化对象方法
@@ -64,7 +64,7 @@
     }
 ```
 组件默认的解析器实现如下:
-```
+``` csharp
         public virtual object FrameDeserialize(DataFrame data, PipeStream stream)
         {
             return stream.ReadString((int)data.Length);
@@ -94,12 +94,12 @@
         }
 ```
 在制定完成数据解析器后把它设置到`FrameSerializer`属性上即可
-```
+``` csharp
 HttpApiServer.FrameSerializer= new CustomFrameSerializer();
 ```
 ## 连接验证
 当通过浏览器访问`Websocket`服务的时候，在连接创建过程存在一个握手通讯包，这个通讯包一般都带有用户的`Cookie`,通过这个`Cookie`即可以验证连接的来源，从而确定连接的有效性。组件提供一个`WebSocketConnect`事件来扩展这个验证机制，事件制定如下:
-```
+``` csharp
             mApiServer.WebSocketConnect = (o, e) => {
                 //e.Request.Header
                 //e.Request.Cookies
@@ -108,7 +108,7 @@ HttpApiServer.FrameSerializer= new CustomFrameSerializer();
 ```
 使用者可以根据实际情况的需要判断对应的数据来确定是否取消当前`WebSocket`连接。
 ## 服务端主动发送
-```
+``` csharp
             ActionResult result = new ActionResult();
             result.Data = new { type = "log", message = "henryfan@msn.com" };
             var frame = mApiServer.CreateDataFrame(result);
