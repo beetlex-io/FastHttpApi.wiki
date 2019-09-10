@@ -5,7 +5,7 @@
 4. [请求方式](https://github.com/IKende/FastHttpApi/wiki/%E8%AF%B7%E6%B1%82%E6%96%B9%E5%BC%8F)
 5. [数据绑定](https://github.com/IKende/FastHttpApi/wiki/%E6%95%B0%E6%8D%AE%E7%BB%91%E5%AE%9A)
 6. [自定义内容输出](https://github.com/IKende/FastHttpApi/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E5%86%85%E5%AE%B9%E8%BE%93%E5%87%BA)
-7. Cookie和Header处理
+7. [Cookie和Header处理](https://github.com/IKende/FastHttpApi/wiki/Cookie%E5%92%8CHeader%E5%A4%84%E7%90%86)
 8. 请求参数验证
 9. 过虑器应用
 10. 统一异常处理
