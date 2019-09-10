@@ -17,7 +17,7 @@
 16. [自定义控制器访问路径](https://github.com/IKende/FastHttpApi/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%A7%E5%88%B6%E5%99%A8%E8%AE%BF%E9%97%AE%E8%B7%AF%E5%BE%84)
 17. [制订控制器缓存](https://github.com/IKende/FastHttpApi/wiki/%E5%88%B6%E8%AE%A2%E6%8E%A7%E5%88%B6%E5%99%A8%E7%BC%93%E5%AD%98)
 18. [控制器线程队列设置](https://github.com/IKende/FastHttpApi/wiki/%E6%8E%A7%E5%88%B6%E5%99%A8%E7%BA%BF%E7%A8%8B%E9%98%9F%E5%88%97%E8%AE%BE%E7%BD%AE)
-19. 嵌入WPF/WinForm
+19. [嵌入WPF/WinForm](https://github.com/IKende/FastHttpApi/wiki/%E5%B5%8C%E5%85%A5WPF-WinForm)
 20. 管理工具集成
 21. Javascript插件
 22. 使用Autofac注入
