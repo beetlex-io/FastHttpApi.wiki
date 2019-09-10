@@ -12,7 +12,7 @@
 11. [跨域处理](https://github.com/IKende/FastHttpApi/wiki/%E8%B7%A8%E5%9F%9F%E5%A4%84%E7%90%86)
 12. [JWT验证集成](https://github.com/IKende/FastHttpApi/wiki/JWT%E9%AA%8C%E8%AF%81%E9%9B%86%E6%88%90)
 13. [WebSocket服务](https://github.com/IKende/FastHttpApi/wiki/WebSocket%E6%9C%8D%E5%8A%A1)
-14. 静态资源处理
+14. [静态资源处理](https://github.com/IKende/FastHttpApi/wiki/%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90%E5%A4%84%E7%90%86)
 15. 扩展SpanJson输出
 16. 自定义控制器访问路径
 17. 控制器缓存
