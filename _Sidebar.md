@@ -1,5 +1,5 @@
 ## 目录
-1. 使用入门
+1. [使用入门](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8%E5%85%A5%E9%97%A8)
 2. 基础配置
 3. 控制器定义
 4. 请求方式
