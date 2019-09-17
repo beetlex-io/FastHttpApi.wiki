@@ -1,9 +1,10 @@
-'FastHttpApi'是基于`Beetlex`扩展的轻量级高性能的HTTP服务组件，在提供简便的应用方式同时支持高效的吞吐处理能力，相对`asp.net core webapi`性能提升可达到200%.
-- 支持Linux,Windows等多平台部署
-- 支持HTTPS，可制定更安全可靠的API服务
-- 支持Websocket,webapi服务同时兼容HTTP和WebSocket通讯协议
-- 支持类方法的方式定义服务，让服务制定更简便
+`FastHttpApi`是基于`Beetlex`扩展的轻量级高性能的HTTP服务组件。由于组件完全基于通讯层扩展并提供了非常轻量级的架构，因此性能上有非常出色的表现;组件不仅提供出色的性，在功能上也提供完善的支持。
+- 支持http和ws,提供安全可靠的ssl,轻松配置即可实现https和wss服务。
+- 完善的会话管理，并支持cookie和header功能处理
+- 支持类控制器的方式来定义服务，让服务制定更简便
+- 提供完善的过虑器和自定义内容输出，可应对不同的服务请求响应处理
 - 支持静态资源和热更新
+- 支持Linux,Windows等多平台部署
 
 ## 性能对比测试
 - **Asp.net core webapi**
