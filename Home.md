@@ -6,7 +6,15 @@
 - 提供完善的过虑器和自定义内容输出，可应对不同的服务请求响应处理
 - 支持静态资源和热更新
 - 支持Linux,Windows等多平台部署
-
+## [TechEmpower Framework Benchmarks for .net (2019-8-9)](https://www.techempower.com/benchmarks/#section=test&runid=01ac057d-9871-4f71-9ed4-8320dcb8fdca)
+- Json
+![](https://img3.tomap.me/json.png)
+- Single query
+![](https://img3.tomap.me/db.png)
+- Multiple queries 
+![](https://img3.tomap.me/query.png)
+- Fortunes
+![](https://img3.tomap.me/fortune.png)
 ## 性能对比测试
 - **Asp.net core webapi**
 
