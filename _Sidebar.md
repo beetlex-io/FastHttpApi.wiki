@@ -22,4 +22,4 @@
 21. [Javascript插件](https://github.com/IKende/FastHttpApi/wiki/JavaScript%E6%8F%92%E4%BB%B6)
 22. [使用Autofac注入](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8Autofac%E6%B3%A8%E5%85%A5)
 23. [使用Hosting和DI注入](https://github.com/IKende/FastHttpApi/wiki/Hosting%E5%92%8CDI%E6%B3%A8%E5%85%A5%E6%8E%A7%E5%88%B6%E5%99%A8)
-24.[微服务网关](https://github.com/IKende/FastHttpApi/wiki/WebApi%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%BD%91%E5%85%B3)
+24. [微服务网关](https://github.com/IKende/FastHttpApi/wiki/WebApi%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%BD%91%E5%85%B3)
