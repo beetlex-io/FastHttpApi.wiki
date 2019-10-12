@@ -34,6 +34,14 @@
 * [Javascript插件](https://github.com/IKende/FastHttpApi/wiki/JavaScript%E6%8F%92%E4%BB%B6)
 * [使用Autofac注入](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8Autofac%E6%B3%A8%E5%85%A5)
 * [使用Hosting和DI注入](https://github.com/IKende/FastHttpApi/wiki/Hosting%E5%92%8CDI%E6%B3%A8%E5%85%A5%E6%8E%A7%E5%88%B6%E5%99%A8)
+## XRPC
+* [使用](https://github.com/IKende/XRPC/wiki/%E4%BD%BF%E7%94%A8)
+* [协议描述](https://github.com/IKende/XRPC/wiki/%E5%8D%8F%E8%AE%AE%E6%8F%8F%E8%BF%B0)
+* [配置SSL](https://github.com/IKende/XRPC/wiki/%E9%85%8D%E7%BD%AESSL)
+* [Actor实例](https://github.com/IKende/XRPC/wiki/Actor%E5%AE%9E%E4%BE%8B)
+* [控制器线程级别](https://github.com/IKende/XRPC/wiki/%E6%8E%A7%E5%88%B6%E5%99%A8%E7%BA%BF%E7%A8%8B%E7%BA%A7%E5%88%AB)
+* [过虑器](https://github.com/IKende/XRPC/wiki/%E8%BF%87%E8%99%91%E5%99%A8)
+* [请求验证](https://github.com/IKende/XRPC/wiki/%E8%AF%B7%E6%B1%82%E5%AE%89%E5%85%A8%E9%AA%8C%E8%AF%81)
 ## HttpClient
 * [使用](https://github.com/IKende/HttpClients/wiki/%E4%BD%BF%E7%94%A8)
 * [Header和QueryString配置](https://github.com/IKende/HttpClients/wiki/%E8%AE%BE%E7%BD%AEHeader%E5%92%8CQueryString)
