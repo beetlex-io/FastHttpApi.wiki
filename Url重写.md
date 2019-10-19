@@ -21,3 +21,6 @@
 ```
 ## 其他配置方式
 1. `/home/{api}`重写`/api/{api}`
+2. `/api/{user}-{id}`重写`/api/{user}/{id}`
+
+注意:现在版本暂不支持以`/`分隔的多层Url重写描述，如:`/api/{user}/{id}`->`/api/{user}?id={id}`
