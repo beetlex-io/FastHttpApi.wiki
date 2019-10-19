@@ -19,3 +19,6 @@
   }
 ]
 ```
+## 其他配置方式
+1. `/home/{api}`重写`/api/{api}`
+2. `/api/{user}-{id}` 重写`/api/{user}/{id}`
