@@ -31,6 +31,13 @@
             "Rewrite": "/api/{user}?id={id}"
         }
 ```
+- 示例三
+``` json
+        {
+            "Url": "/api/{user}-{id}",
+            "Rewrite": "/api/{user}/{id}"
+        }
+```
 - 官方blog
 ``` csharp
             server.UrlRewrite.Add("/cate/{0}.html", "/index.html", "html")
