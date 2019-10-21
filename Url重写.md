@@ -31,3 +31,12 @@
             "Rewrite": "/api/{user}?id={id}"
         }
 ```
+- 官方blog
+``` csharp
+            server.UrlRewrite.Add("/cate/{0}.html", "/index.html", "html")
+                .Add("/search/{0}.html", "/index.html", "html")
+                 .Add("/tag/{0}.html", "/index.html", "html")
+                  .Add("/blog/{0}.html", "/blog.html", "html")
+                  .Add("/photos/{0}.html", "/photos.html", "html");
+```
+以上是 http://ikende.com/blog/ 的一个重写规则，把分类，标签和查询都路由到`index.html`页面处理了。
