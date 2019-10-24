@@ -84,7 +84,7 @@ var page = new Vue({
 page.listEmployee.get();
 ```
 ## 开启websocket
-beetlexjs不仅仅是ajax的http请求，还可以开启基于`websocket`请求；`websocket`请求的好处是可以并行同时发起多个请求包不像http那样只能串行。开启`websocket`非常简单只需发调用一个方法即可:
+beetlexjs不仅仅提供ajax的http请求，还可以开启基于`websocket`请求；`websocket`请求的好处是可以并行同时发起多个请求包不像http那样只能串行。开启`websocket`非常简单只需发调用一个方法即可:
 ``` javascript
         beetlex.useWebsocket();
 ```
