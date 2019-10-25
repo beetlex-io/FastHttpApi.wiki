@@ -10,6 +10,16 @@
 ```
 ## 登陆实现
 以下通过一个简单的登陆功能来体现vuejs和beetlexjs的使用。
+- 控制器代码
+``` csharp
+public object Login(string name, string pwd)
+{
+    if (name == "admin" && pwd == "123456")
+        return true;
+    return false;
+}
+```
+- Html代码
 ``` html
 <form class="form-horizontal">
     <div class="form-group  form-group-sm">
@@ -35,6 +45,7 @@
 </form>
 ```
 以上是一个简单登陆的html模块，直接在登陆按钮中绑定了登陆事件，一般情况下都是绑定在`vue`的methods方法上，而这里直接绑定了login模型的post方法上；接下来看一下脚本代码
+- 脚本
 ``` javascript 
 var logincmd = new beetlexAction("/Login", { name: '', pwd: '' });
 var page = new Vue({
@@ -51,6 +62,15 @@ var page = new Vue({
 ```
 这样你就可以在`callback`进行登陆后的处理。
 ## 数据查询
+以下实现一个简单的雇员查询
+- 控制器代码
+``` csharp
+public object EmployeesSelect()
+{
+    return from a in DataHelper.Defalut.Employees select new { a.EmployeeID, Name = $"{a.FirstName} {a.LastName}" };
+}
+```
+- Html代码
 ``` html
 <table class="table">
     <thead>
@@ -73,6 +93,7 @@ var page = new Vue({
     </tbody>
 </table>
 ```
+- 脚本
 ```javascript 
 var listEmployeecmd = new beetlexAction("/ListEmployees");
 var page = new Vue({
@@ -83,8 +104,96 @@ var page = new Vue({
 });
 page.listEmployee.get();
 ```
+## 多条件查询
+以下是针对带雇员和客户条件的订单查询
+- 控制器代码
+``` csharp
+public object CustomersSelect()
+{
+    return from a in DataHelper.Defalut.Customers
+            select new
+            {
+                a.CustomerID,
+                Name = $"{a.CompanyName}"
+            };
+}
+
+public object EmployeesSelect()
+{
+    return from a in DataHelper.Defalut.Employees select new { a.EmployeeID, Name = $"{a.FirstName} {a.LastName}" };
+}
+
+public object ListOrders(int employeeid, string customerid)
+{
+    return from a in DataHelper.Defalut.Orders
+            where 
+            (employeeid == 0 || a.EmployeeID == employeeid) && 
+            (string.IsNullOrEmpty(customerid) || a.CustomerID == customerid)
+            select a;
+}
+```
+- Html代码
+``` html
+<form class="form-inline">
+    <div class="form-group form-group-sm">
+        <label>Employee</label>
+        <select v-model="listOrders.data.employeeid" class="form-control">
+            <option value="0">All</option>
+            <option v-for="item in employeeSelects.result" :value="item.EmployeeID">{{item.Name}}</option>
+        </select>
+    </div>
+    <div class="form-group form-group-sm">
+        <label>Customer</label>
+        <select v-model="listOrders.data.customerid" class="form-control">
+            <option value="">All</option>
+            <option v-for="item in customerSelects.result" :value="item.CustomerID">{{item.Name}}</option>
+        </select>
+    </div>
+    <button type="button" @click="listOrders.get()" class="btn btn-default">search</button>
+</form>
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>OrderID</th>
+            <th>OrderDate</th>
+            <th>ShipName</th>
+            <th>ShipAddress</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr v-for="(item,i) in listOrders.result">
+            <th scope="row">{{i}}</th>
+            <td>{{item.OrderID}}</td>
+            <td>{{item.OrderDate}}</td>
+            <td>{{item.ShipName}}</td>
+            <td>{{item.ShipAddress}}</td>
+        </tr>
+    </tbody>
+</table>
+```
+- 脚本
+``` javascript
+var customersSelectcmd = new beetlexAction("/CustomersSelect");
+var employeesSelectcmd = new beetlexAction("/EmployeesSelect");
+var listOrderscmd = new beetlexAction("/ListOrders", { employeeid: 0, customerid: '' }, []);
+var page = new Vue({
+    el: '#page',
+    data: {
+        select: 'login',
+        customerSelects: customersSelectcmd,
+        employeeSelects: employeesSelectcmd,
+        listOrders: listOrderscmd
+    }
+});
+page.listOrders.get();
+page.customerSelects.get();
+page.employeeSelects.get();
+```
 ## 开启websocket
 beetlexjs不仅仅提供ajax的http请求，还可以开启基于`websocket`请求；`websocket`请求的好处是可以并行同时发起多个请求包不像http那样只能串行。开启`websocket`非常简单只需发调用一个方法即可:
 ``` javascript
 beetlex.useWebsocket();
 ```
+如果需要完整可运行代码可以访问
+https://github.com/IKende/BeetleXjs/tree/master/Sample
