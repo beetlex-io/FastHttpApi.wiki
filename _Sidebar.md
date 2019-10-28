@@ -14,6 +14,7 @@
 * [Url重写](https://github.com/IKende/Bumblebee/wiki/Url%E9%87%8D%E5%86%99)
 * [运行日志查看](https://github.com/IKende/Bumblebee/wiki/%E8%BF%90%E8%A1%8C%E6%97%A5%E5%BF%97)
 * [使用consul服务发现](https://github.com/IKende/Bumblebee/wiki/%E4%BD%BF%E7%94%A8consul%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0%E6%8F%92%E4%BB%B6)
+* [泛域名路由](https://github.com/IKende/Bumblebee/wiki/%E6%B3%9B%E5%9F%9F%E5%90%8D%E8%B7%AF%E7%94%B1)
 ## FastHttpApi(Web服务)
 * [使用入门](https://github.com/IKende/FastHttpApi/wiki/%E4%BD%BF%E7%94%A8%E5%85%A5%E9%97%A8)
 * [基础配置](https://github.com/IKende/FastHttpApi/wiki/%E5%9F%BA%E7%A1%80%E9%85%8D%E7%BD%AE)
