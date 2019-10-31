@@ -42,6 +42,7 @@
 * [IP访问控制](https://github.com/IKende/FastHttpApi/wiki/IP%E8%AE%BF%E9%97%AE%E9%99%90%E5%88%B6)
 * [Url重写](https://github.com/IKende/FastHttpApi/wiki/Url%E9%87%8D%E5%86%99)
 * [vuejs和beetlexjs整合](https://github.com/IKende/FastHttpApi/wiki/vuejs%E5%92%8Cbeetlexjs%E6%95%B4%E5%90%88)
+* [版本访问控制](https://github.com/IKende/FastHttpApi/wiki/%E7%89%88%E6%9C%AC%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6)
 ## XRPC
 * [使用](https://github.com/IKende/XRPC/wiki/%E4%BD%BF%E7%94%A8)
 * [协议描述](https://github.com/IKende/XRPC/wiki/%E5%8D%8F%E8%AE%AE%E6%8F%8F%E8%BF%B0)
